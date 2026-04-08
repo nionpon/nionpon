@@ -1,0 +1,124 @@
+
+
+=== Poison Pals ===
+RAW:
+Gain a 2-star Teemo. Singed's damage refreshes Teemo's poisons and Teemo's damage grants Singed ramping Ability Power. Gain a Teemo after each player combat.
+
+MAIN DESC:
+Gain a 2-star Teemo. Singed's damage refreshes Teemo's poisons and Teemo's damage grants Singed ramping Ability Power. Gain a Teemo after each player combat.
+
+THRESHOLDS:
+
+
+=== Ascendant ===
+RAW:
+After each combat, an Ascendant Charm appears in your shop. These are powerful effects that can be bought for gold.@TFTUnitProperty.trait:TFT16_XerathUnique_PurchasedCharmDisplay@<br><br><ShowIfCustom.Set=TFTSetEventCT>In Choncc's Treasure, the Faithful Followers Charm cannot appear until you are level 7.</ShowIfCustom.Set=TFTSetEventCT>
+
+MAIN DESC:
+After each combat, an Ascendant Charm appears in your shop. These are powerful effects that can be bought for gold. In Choncc's Treasure, the Faithful Followers Charm cannot appear until you are level 7.
+
+THRESHOLDS:
+
+
+=== Freljord ===
+RAW:
+Summon a Frozen Tower. Allies in front of it gain Health and allies behind it gain Damage Amp. <br><br>Freljordians gain @FreljordBonus*100@% more.<br><br><row>(@MinUnits@) @HealthPercent*100@% %i:scaleHealth%, @DA*100@% %i:scaleDA%</row><br><row>(@MinUnits@) Two Towers. @HealthPercent*100@% %i:scaleHealth%, @DA*100@% %i:scaleDA%</row><br><row>(@MinUnits@) Towers stun enemies on death for @StunDuration@&nbsp;seconds. @HealthPercent*100@% %i:scaleHealth%, @DA*100@% %i:scaleDA%.</row>
+
+MAIN DESC:
+Summon a Frozen Tower. Allies in front of it gain Health and allies behind it gain Damage Amp. Freljordians gain % more.
+
+THRESHOLDS:
+[Min 3]: () 8% , 10%
+[Min 5]: () Two Towers. 12% , 16%
+[Min 7]: () Towers stun enemies on death for 1.5&nbsp;seconds. 16% , 22% .
+
+
+=== Juggernaut ===
+RAW:
+Juggernauts gain Durability, increased while above @HealthBreakpoint*100@% health. When a Juggernaut dies, other Juggernauts heal for @HealRatio*100@% of their max Health.<br><br><expandRow>(@MinUnits@) @BaseDR*100@% or @IncreasedDR*100@%&nbsp;%i:scaleDR%</expandRow>
+
+MAIN DESC:
+Juggernauts gain Durability, increased while above % health. When a Juggernaut dies, other Juggernauts heal for % of their max Health.
+
+THRESHOLDS:
+[Min 2]: () 18% or 25%&nbsp;
+[Min 4]: () 20% or 30%&nbsp;
+[Min 6]: () 26% or 36%&nbsp;
+
+
+=== Quickstriker ===
+RAW:
+Your team gains @TeamwideAS*100@% Attack Speed. Quickstrikers gain bonus Attack Speed based on their target's missing Health.<br><br><row>(@MinUnits@) @MinBonusAS*100@-@MaxBonusAS*100@%&nbsp;%i:scaleAS%</row><br><row>(@MinUnits@) @MinBonusAS*100@-@MaxBonusAS*100@%&nbsp;%i:scaleAS%</row><br><row>(@MinUnits@) @MinBonusAS*100@-@MaxBonusAS*100@%&nbsp;%i:scaleAS%</row><br><row>(@MinUnits@) @MinBonusAS*100@-@MaxBonusAS*100@%&nbsp;%i:scaleAS%</row>
+
+MAIN DESC:
+Your team gains % Attack Speed. Quickstrikers gain bonus Attack Speed based on their target's missing Health.
+
+THRESHOLDS:
+[Min 2]: () 10-30%&nbsp;
+[Min 3]: () 20-45%&nbsp;
+[Min 4]: () 30-60%&nbsp;
+[Min 5]: () 40-80%&nbsp;
+
+
+=== Longshot ===
+RAW:
+Longshots gain Damage Amp and deal more damage to targets farther away.<br><br><expandRow>(@MinUnits@) @BaseDamageAmp*100@%&nbsp;%i:scaleDA% + @PercentDamageIncrease*100@% per Hex</expandRow>
+
+MAIN DESC:
+Longshots gain Damage Amp and deal more damage to targets farther away.
+
+THRESHOLDS:
+[Min 2]: () 18%&nbsp; + 2% per Hex
+[Min 3]: () 24%&nbsp; + 3% per Hex
+[Min 4]: () 28%&nbsp; + 4% per Hex
+[Min 5]: () 32%&nbsp; + 5% per Hex
+
+
+=== Vanquisher ===
+RAW:
+Vanquishers' abilities can critically strike. They also gain Critical Strike Chance and Critical Strike Damage.<br><br><expandRow>(@MinUnits@) @BaseCritChance@% %i:scaleCrit% , @CritDmg@% %i:scaleCritMult%</expandRow><br>
+
+MAIN DESC:
+Vanquishers' abilities can critically strike. They also gain Critical Strike Chance and Critical Strike Damage.
+
+THRESHOLDS:
+[Min 2]: () 15% , 15%
+[Min 3]: () 20% , 20%
+[Min 4]: () 25% , 25%
+[Min 5]: () 30% , 30%
+
+
+=== Caretaker ===
+RAW:
+After winning player combat, gain a random unit from Runeterra. After losing combat, gain free rerolls, with the amount increasing by stage.<br><br><rules>Rerolls on Loss: @TFTUnitProperty.:TFT16_Caretaker_NumRerolls@</rules>
+
+MAIN DESC:
+After winning player combat, gain a random unit from Runeterra. After losing combat, gain free rerolls, with the amount increasing by stage. Rerolls on Loss
+
+THRESHOLDS:
+
+
+=== Ixtal ===
+RAW:
+<row>(@MinUnits@) Complete Quests to earn Sunshards (%i:Set16Ixtal%) and spend them for&nbsp;loot!</row><br><row>(@MinUnits@) Heal 2 player health at the start of each player combat.</row><br><row>(@MinUnits@) After winning combat, find @BonusClues@ %i:Set16Ixtal% and unearth bonus loot.</row><br><br><rules>Completing a Quest before combat ends grants you a new one at the start of next round.</rules>
+
+MAIN DESC:
+Completing a Quest before combat ends grants you a new one at the start of next round.
+
+THRESHOLDS:
+[Min 3]: () Complete Quests to earn Sunshards () and spend them for&nbsp;loot!
+[Min 5]: () Heal 2 player health at the start of each player combat.
+[Min 7]: () After winning combat, find 50 and unearth bonus loot.
+
+
+=== Slayer ===
+RAW:
+Slayers gain Omnivamp and Attack Damage. They increase the bonus Attack Damage by up to @AmountIncrease*100@% based on their missing Health.<br><br><expandRow>(@MinUnits@) @BonusAD*100@% %i:scaleAD%, @BonusOmnivamp*100@% %i:scaleSV%</expandRow><br>
+
+MAIN DESC:
+Slayers gain Omnivamp and Attack Damage. They increase the bonus Attack Damage by up to % based on their missing Health.
+
+THRESHOLDS:
+[Min 2]: () 20% , 10%
+[Min 4]: () 30% , 16%
+[Min 6]: () 40% , 20%

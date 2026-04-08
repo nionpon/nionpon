@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TFT eSports Hub - Strategy & Playbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=IBM+Plex+Sans:wght@300;400;600;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="./src/style.css" rel="stylesheet" />
+</head>
+<body>
+  
+  <div class="custom-cursor"></div>
+  <div class="background-canvas">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+  </div>
+
+  <nav class="glass-nav">
+    <div class="nav-content">
+      <div class="brand">
+        <span class="hex-icon">⬢</span>
+        <h1>Tactical<span class="highlight">Hub</span></h1>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#hero">About Hub</a></li>
+        <li><a href="#squad-builder">Team Builder</a></li>
+        <li><a href="#champion-stats">Champion Stats</a></li>
+        <li><a href="#meta-updates">Meta</a></li>
+        <li><a href="#discussions">Discussions</a></li>
+      </ul>
+      <div class="user-action">
+        <button class="tft-btn secondary">Sign In</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="hero-content">
+        <div class="badge fade-up">Patch 14.7 is Live</div>
+        <h2 class="title fade-up">Master <br> <span>The Legendary Power</span></h2>
+        <p class="subtitle fade-up">In-depth Teamfight Tactics strategy analysis. Discover the meta, learn from high-elo players, and build your championship playbook.</p>
+        <div class="cta-group fade-up">
+          <button class="tft-btn primary" onclick="document.getElementById('squad-builder').scrollIntoView({behavior: 'smooth'})">Start Building</button>
+          <button class="tft-btn secondary outline" onclick="document.getElementById('meta-updates').scrollIntoView({behavior: 'smooth'})">View Top Meta</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SQUAD BUILDER SECTION -->
+    <section id="squad-builder" class="squad-builder-section">
+      <div class="section-header fade-up">
+        <h3 class="section-title">Squad <span>Builder</span></h3>
+        <p>Test your variations before jumping into the queue. Drag or click champions to add them to the board.</p>
+      </div>
+      
+      <div class="builder-container fade-up">
+        <div class="board-area">
+          <div class="board-stats">
+            <div class="stat-item">Champions: <span id="champ-count">0</span>/10</div>
+            <div class="stat-item">Est. Gold: <span id="gold-cost">0</span> <i class="gold-icon">🪙</i></div>
+            <button class="tft-btn secondary small" id="clear-board">Reset</button>
+          </div>
+          <!-- Grid representation (5 columns, 2 rows) -->
+          <div class="board-grid" id="board-slots">
+            <!-- 10 slots for a board -->
+          </div>
+          <!-- Synergy Panel - live trait counter like in-game -->
+          <div class="synergy-panel-wrap">
+            <div class="syn-title">Active Synergies</div>
+            <div id="synergy-panel" class="synergy-panel">
+              <div class="syn-empty">Add champions to see synergies</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pool-area">
+          <div class="pool-filters">
+            <input type="text" id="champ-search" class="tft-input" placeholder="Search champions..." />
+            <div class="cost-filters">
+              <button class="cost-btn active" data-cost="all">All</button>
+              <button class="cost-btn" data-cost="1">1$</button>
+              <button class="cost-btn" data-cost="2">2$</button>
+              <button class="cost-btn" data-cost="3">3$</button>
+              <button class="cost-btn" data-cost="4">4$</button>
+              <button class="cost-btn" data-cost="5">5$</button>
+              <button class="cost-btn" data-cost="special">🔒 Special</button>
+            </div>
+          </div>
+          <div class="champion-pool" id="champion-pool">
+            <!-- Populated by JS -->
+            <div class="loading-state">Loading Champion data...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAMPION STATS SECTION -->
+    <section id="champion-stats" class="champion-stats-section">
+      <div class="section-header fade-up">
+        <h3 class="section-title">Champion <span>Tier List</span></h3>
+        <p>Stats on the best TFT champions to play in Set 16. Data updated from top Challenger lobbies.</p>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="ctl-filters fade-up">
+        <div class="ctl-filters-left">
+          <div class="ctl-cost-filters">
+            <span class="ctl-cost-label">Cost:</span>
+            <button class="ctl-cost-btn ctl-active" data-ctlcost="all" id="ctlcost-all">All</button>
+            <button class="ctl-cost-btn ctlcost-1 ctl-active" data-ctlcost="1" id="ctlcost-1">1 🐾</button>
+            <button class="ctl-cost-btn ctlcost-2 ctl-active" data-ctlcost="2" id="ctlcost-2">2 🐾</button>
+            <button class="ctl-cost-btn ctlcost-3 ctl-active" data-ctlcost="3" id="ctlcost-3">3 🐾</button>
+            <button class="ctl-cost-btn ctlcost-4 ctl-active" data-ctlcost="4" id="ctlcost-4">4 🐾</button>
+            <button class="ctl-cost-btn ctlcost-5 ctl-active" data-ctlcost="5" id="ctlcost-5">5 🐾</button>
+            <button class="ctl-cost-btn ctlcost-7 ctl-active" data-ctlcost="7" id="ctlcost-7">7 🐾</button>
+          </div>
+        </div>
+        <div class="ctl-filters-right">
+          <div class="ctl-search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" placeholder="Search champion..." id="ctl-search-input" class="ctl-search-input" />
+          </div>
+          <div class="ctl-update-info">
+            <span class="ctl-update-label">Comps:</span>
+            <span class="ctl-update-value">5,334,343</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="ctl-table-wrapper fade-up">
+        <table class="ctl-table" id="ctl-table">
+          <thead>
+            <tr>
+              <th class="ctl-col-unit" id="ctlth-unit">Champion</th>
+              <th class="ctl-col-tier ctl-sortable" id="ctlth-tier">Tier</th>
+              <th class="ctl-col-avgplace ctl-sortable ctl-active-sort" id="ctlth-avgplace">Avg Place <span class="ctl-sort-arrow">▲</span></th>
+              <th class="ctl-col-winrate ctl-sortable" id="ctlth-winrate">Win Rate</th>
+              <th class="ctl-col-freq ctl-sortable" id="ctlth-freq">Frequency</th>
+              <th class="ctl-col-items" id="ctlth-items">Popular Items</th>
+            </tr>
+          </thead>
+          <tbody id="ctl-tbody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- META UPDATES SECTION -->
+    <section id="meta-updates" class="meta-section">
+      <div class="section-header fade-up">
+        <h3 class="section-title">Meta <span>Augments</span></h3>
+        <p>Top-performing augments from high-elo Challenger lobbies this patch.</p>
+      </div>
+      <div class="meta-container fade-up">
+        <div class="meta-sidebar" style="max-width:480px;margin:0 auto;">
+          <h4 class="sidebar-title">Popular Augments</h4>
+          <div class="augment-list">
+            <div class="augment-item">
+              <img src="https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/maps/particles/tft/tft_item_hexcore_augment_prismatic.png" alt="Prismatic" />
+              <div class="aug-info">
+                <h5>Mythic Trajectory</h5>
+                <span>Win Rate: 58%</span>
+              </div>
+            </div>
+            <div class="augment-item">
+              <img src="https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/maps/particles/tft/tft_item_hexcore_augment_gold.png" alt="Gold" />
+              <div class="aug-info">
+                <h5>Jeweled Lotus II</h5>
+                <span>Win Rate: 54%</span>
+              </div>
+            </div>
+            <div class="augment-item">
+              <img src="https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/maps/particles/tft/tft_item_hexcore_augment_silver.png" alt="Silver" />
+              <div class="aug-info">
+                <h5>Mage Heart</h5>
+                <span>Win Rate: 52%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCUSSIONS SECTION -->
+    <section id="discussions" class="discussions-section">
+      <div class="section-header fade-up">
+        <h3 class="section-title">In-Depth <span>Discussions</span></h3>
+        <p>Join the active community forum of high-elo players and eSports enthusiasts.</p>
+      </div>
+
+      <div class="forum-grid fade-up">
+        <article class="forum-card">
+          <div class="card-meta">
+            <span class="tag tag-guide">Guide</span>
+            <span class="date">2 hours ago</span>
+          </div>
+          <h4>How to master lose streaking in stage 3?</h4>
+          <p>Analysis from NA Challenger player on the art of trading health for economy and priority on the carousel.</p>
+          <div class="card-footer">
+            <div class="author">
+              <div class="avatar" style="background-image: url('https://ddragon.leagueoflegends.com/cdn/14.7.1/img/profileicon/588.png')"></div>
+              <span>KhaZixMain99</span>
+            </div>
+            <div class="engagement">
+              <span>💬 142</span>
+              <span>🔥 8.4k</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="forum-card">
+          <div class="card-meta">
+            <span class="tag tag-patch">Patch Notes</span>
+            <span class="date">5 hours ago</span>
+          </div>
+          <h4 >Patch 14.7 Analysis: Is Kai'Sa back?</h4>
+          <p>Changes in base attack speed and mana directly reflecting the power of the Bruiser - Sniper comp.</p>
+          <div class="card-footer">
+            <div class="author">
+              <div class="avatar" style="background-image: url('https://ddragon.leagueoflegends.com/cdn/14.7.1/img/profileicon/501.png')"></div>
+              <span>Mortfanboii</span>
+            </div>
+            <div class="engagement">
+              <span>💬 85</span>
+              <span>🔥 5.2k</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="forum-card">
+          <div class="card-meta">
+            <span class="tag tag-esports">eSports</span>
+            <span class="date">1 day ago</span>
+          </div>
+          <h4>TFT Worlds: Deciphering the Champion's strategy</h4>
+          <p>A shared perspective on why Janna became the most critical unit during the regional finals phase.</p>
+          <div class="card-footer">
+            <div class="author">
+              <div class="avatar" style="background-image: url('https://ddragon.leagueoflegends.com/cdn/14.7.1/img/profileicon/29.png')"></div>
+              <span>AnalystGlobal</span>
+            </div>
+            <div class="engagement">
+              <span>💬 210</span>
+              <span>🔥 12k</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="view-more-container fade-up">
+        <button class="tft-btn ghost">Visit Community Forums &rarr;</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="glass-footer">
+    <div class="footer-content">
+      <div class="brand">
+        <span class="hex-icon">⬢</span>
+        <h2>Tactical<span class="highlight">Hub</span></h2>
+      </div>
+      <p>This is a non-profit educational design project. Data is sourced from Riot Games & Community Dragon API.</p>
+      <div class="socials">
+        <a href="#">Discord</a>
+        <a href="#">Twitter</a>
+        <a href="#">Youtube</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
